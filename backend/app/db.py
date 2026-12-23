@@ -1,4 +1,5 @@
 from sqlalchemy import create_engine
+
 from app.config import settings
 
 # pre_ping replaces connections Neon closed while the database was idle.
