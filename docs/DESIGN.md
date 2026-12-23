@@ -91,6 +91,8 @@ FastAPI
 Neon Postgres + pgvector (relational data + vectors in one database)
 ```
 
+Why Postgres + pgvector on Neon (and not MongoDB or a separate vector DB): see [decision 0001](decisions/0001-postgres-pgvector-on-neon.md).
+
 ## 5. RAG
 
 - **Chunking:** policies by heading; one chunk per FAQ pair; one chunk per product (title + key specs + description); reviews grouped per product (~5 reviews per chunk).

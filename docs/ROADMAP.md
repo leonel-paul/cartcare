@@ -36,7 +36,7 @@ Goal by Sunday: `python -m scripts.ask "can I return earphones after 10 days?"` 
   - [ ] Download Flipkart catalog, Flipkart reviews, Amazon Sale Report into `data/raw/` (check each license)
   - [ ] Notebook `notebooks/01_explore.ipynb`: columns, nulls, categories, price ranges, review lengths
   - [ ] Note the order-status mix, payment mix and city distribution from the Amazon report (these drive the generator)
-  - [ ] Write `docs/decisions/0001-datasets.md` (which files, why, licenses)
+  - [ ] Write `docs/decisions/0002-datasets.md` (which files, why, licenses)
 - **Done when:** you can describe each dataset's columns and problems from memory.
 - **Commits:** `docs: record dataset choice`, `chore: add exploration notebook`
 

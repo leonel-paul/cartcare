@@ -1,6 +1,10 @@
 # Decision records
 
-One short file per important technical choice, numbered in order (`0001-datasets.md`, `0002-pgvector-over-dedicated-vector-db.md`, …). Keep each under a page.
+One short file per important technical choice, numbered in order. Keep each under a page.
+
+| # | Decision |
+|---|---|
+| [0001](0001-postgres-pgvector-on-neon.md) | Postgres + pgvector on Neon as the single database |
 
 Template:
 
