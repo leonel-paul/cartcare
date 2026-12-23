@@ -1,16 +1,60 @@
 # CartCare backend
 
-FastAPI service for the CartCare support agent.
+FastAPI service for the CartCare support agent: API, RAG pipeline, agent and tools.
+
+## Requirements
+
+- [uv](https://docs.astral.sh/uv/) — installs Python 3.12 and all dependencies
+- A Postgres database with the [pgvector](https://github.com/pgvector/pgvector) extension (we use [Neon](https://neon.tech))
 
 ## Setup
 
-Requires [uv](https://docs.astral.sh/uv/).
+```bash
+cd backend
+cp .env.example .env   # fill in DATABASE_URL
+uv sync                # create .venv and install dependencies
+```
+
+Enable pgvector once per database (e.g. in the Neon SQL Editor):
+
+```sql
+CREATE EXTENSION IF NOT EXISTS vector;
+```
+
+## Run
 
 ```bash
-cp .env.example .env   # then fill in real values
-uv sync
 uv run fastapi dev app/main.py
 ```
 
-- API: http://127.0.0.1:8000
-- Interactive docs: http://127.0.0.1:8000/docs
+| URL | Description |
+|---|---|
+| http://127.0.0.1:8000/docs | Interactive API docs |
+| http://127.0.0.1:8000/health | Liveness check |
+| http://127.0.0.1:8000/health/db | Database readiness check |
+
+## Data
+
+```bash
+./scripts/download_data.sh
+```
+
+See [`scripts/README.md`](scripts/README.md) for prerequisites and the datasets it downloads.
+
+## Development
+
+```bash
+uv run ruff format .        # format
+uv run ruff check --fix .   # lint
+```
+
+## Layout
+
+```
+backend/
+├─ app/
+│  ├─ main.py      FastAPI app and routes
+│  ├─ config.py    Settings loaded from environment / .env
+│  └─ db.py        SQLAlchemy engine
+└─ scripts/        Command-line scripts (data download, ingest)
+```
