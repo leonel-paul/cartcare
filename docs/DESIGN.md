@@ -39,10 +39,13 @@ download → clean → filter → load → chunk → embed
 
 Review filtering happens **before** anything reaches the database:
 
-1. Drop reviews containing Devanagari (`[ऀ-ॿ]`).
-2. Drop romanized Hindi (Hinglish): if the share of tokens found in an English word list is below ~0.6, drop.
-3. Drop junk: < 3 words, exact duplicates, scraping leftovers ("READ MORE").
-4. Print a report: loaded / kept / dropped per reason. Keep it in the README.
+1. Remove image and video links.
+2. Remove text in Indian scripts (Hindi, Bengali, Tamil, …).
+3. Remove romanized Hindi (Hinglish): sentences where at least 20% of the words are in a list of common Hindi words.
+4. Drop reviews with fewer than 3 words.
+5. Print a report: removed per reason / kept.
+
+Real reviews are packed into one block per product, so only the unwanted sentences are removed from them. Synthetic reviews are separate, so an unwanted one is dropped as a whole. Details: [`backend/scripts/README.md`](../backend/scripts/README.md).
 
 Raw files live in `data/raw/` and are git-ignored; scripts are re-runnable end to end.
 

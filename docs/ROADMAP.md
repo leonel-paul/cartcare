@@ -44,8 +44,8 @@ Goal by Sunday: `python -m scripts.ask "can I return earphones after 10 days?"` 
 - **Learn:** SQL table design, primary/foreign keys, indexes; SQLAlchemy 2.0 models; Alembic migrations; regex basics.
 - **Build:**
   - [ ] SQLAlchemy models + first Alembic migration for the schema in [DESIGN §3.2](DESIGN.md#32-schema-draft)
-  - [ ] `scripts/clean_products.py`: normalize price/MRP, parse specs to JSON, map categories, assign return windows per category
-  - [ ] `scripts/clean_reviews.py`: Devanagari filter, English-ratio filter, junk filter, **printed report**
+  - [x] **[Claude]** `scripts/clean_products.py`: normalize price/MRP, split features, map categories, read warranties, assign return windows per category
+  - [x] **[Claude]** `scripts/clean_reviews.py`: link, Indian-script, Hinglish and short-review filters, **printed report**
   - [x] **[Claude]** Synthetic products + reviews in `data/synthetic/`, in batches (you review each batch)
   - [ ] Unit tests for the review filter (pytest) with hand-picked English / Hindi / Hinglish examples
   - [ ] Extend `/health/db`: verify the pgvector extension exists and migrations are up to date

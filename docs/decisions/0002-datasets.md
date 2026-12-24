@@ -45,12 +45,13 @@ Prices ₹39–₹77,990 (median ₹899), MRP always present. About 10.6k review
 
 ### Known problems (handled in Day 3 cleaning)
 
-1. **Duplicate products** — 1,465 rows but 1,351 distinct `product_id`s (same product listed under two categories).
+1. **Duplicate products** — 1,465 rows but 1,351 distinct `product_id`s (the same listing scraped twice).
 2. **Reviews packed into one cell** — up to 8 reviews per product, joined by commas in `review_content`. Review text also contains commas, so splitting on commas gives the right count in only 13% of rows. Reviews are kept as **one block per product**.
 3. **No per-review rating** — only the product's average `rating`.
 4. **Scraping leftovers** — image URLs inside 215 products' review text.
 5. **Some Hindi** — Devanagari in 45 products' reviews.
 6. **Text numbers** — prices like `"₹1,099"`, counts like `"24,269"`; one product has `rating = "|"`.
+7. **Reviewer names and IDs** — `user_name` and `user_id` belong to real people. CartCare does not need them, so cleaning leaves them out.
 
 ### Synthetic data
 
