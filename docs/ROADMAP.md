@@ -47,7 +47,7 @@ Goal by Sunday: `python -m scripts.ask "can I return earphones after 10 days?"` 
   - [x] **[Claude]** `scripts/clean_products.py`: normalize price/MRP, split features, map categories, read warranties, assign return windows per category
   - [x] **[Claude]** `scripts/clean_reviews.py`: link, Indian-script, Hinglish and short-review filters, **printed report**
   - [x] **[Claude]** Synthetic products + reviews in `data/synthetic/`, in batches (you review each batch)
-  - [ ] Unit tests for the review filter (pytest) with hand-picked English / Hindi / Hinglish examples
+  - [x] **[Claude]** Unit tests for the review filter (pytest) with hand-picked English / Hindi / Hinglish examples
   - [ ] Extend `/health/db`: verify the pgvector extension exists and migrations are up to date
 - **Done when:** clean files exist in `data/processed/` and the filter report looks sensible.
 - **Commits:** `feat(db): add schema and initial migration`, `feat(data): clean products`, `feat(data): filter non-English reviews`, `test: review language filter`
