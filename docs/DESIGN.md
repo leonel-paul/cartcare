@@ -51,9 +51,11 @@ Raw files live in `data/raw/` and are git-ignored; scripts are re-runnable end t
 
 ### 3.2 Schema (draft)
 
+The store tables, from `customers` to `serviceable_pincodes`, are built. Their exact columns are in [`backend/app/models.py`](../backend/app/models.py). The rest are still a draft.
+
 ```sql
 customers(id, name, email, phone, city, state, pincode)
-products(id, title, brand, category, price, mrp, description, specs jsonb,
+products(id, title, brand, category, subcategory, price, mrp, rating_count, features jsonb,
          return_window_days, warranty_months, rating, source)   -- source: real | synthetic
 orders(id, customer_id, status, payment_method, total,          -- payment_method: COD | UPI | CARD
        placed_at, shipped_at, promised_by, delivered_at, ship_pincode)
