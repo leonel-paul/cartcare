@@ -34,9 +34,9 @@ Goal by Sunday: `python -m scripts.ask "can I return earphones after 10 days?"` 
 - **Learn:** pandas basics (`read_csv`, `head`, `info`, `value_counts`, `groupby`), Jupyter or VS Code notebooks.
 - **Build:**
   - [x] Download Amazon India products + reviews and the Amazon Sale Report into `data/raw/` (check each license). Flipkart files dropped, see [0002](decisions/0002-datasets.md)
-  - [ ] Notebook `notebooks/01_explore.ipynb`: columns, nulls, categories, price ranges, review lengths
-  - [ ] Note the order-status mix, payment mix and city distribution from the Amazon report (these drive the generator)
-  - [ ] Write `docs/decisions/0002-datasets.md` (which files, why, licenses)
+  - [x] Notebook `notebooks/01_explore.ipynb`: columns, nulls, categories, price ranges, review lengths
+  - [x] Note the order-status mix, payment mix and city distribution from the Amazon report (these drive the generator)
+  - [x] Write `docs/decisions/0002-datasets.md` (which files, why, licenses)
 - **Done when:** you can describe each dataset's columns and problems from memory.
 - **Commits:** `docs: record dataset choice`, `chore: add exploration notebook`
 

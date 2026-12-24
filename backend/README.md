@@ -56,5 +56,8 @@ backend/
 │  ├─ main.py      FastAPI app and routes
 │  ├─ config.py    Settings loaded from environment / .env
 │  └─ db.py        SQLAlchemy engine
+├─ notebooks/      Data exploration only; not needed to run the project
 └─ scripts/        Command-line scripts (data download, ingest)
 ```
+
+`notebooks/01_explore.ipynb` was used to try things out and get to know the raw datasets. Nothing in the app or the data pipeline depends on it. The conclusions are in [decision 0002](../docs/decisions/0002-datasets.md).

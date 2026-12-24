@@ -28,7 +28,7 @@ An AI customer-support agent for an Indian e-commerce store. Customers chat with
 
 ```
 cartcare/
-├─ backend/    FastAPI service, RAG pipeline, agent, scripts
+├─ backend/    FastAPI service, RAG pipeline, agent, scripts (notebooks/ is exploration only, not needed to run)
 ├─ data/       raw/ holds downloaded datasets (git-ignored); synthetic/ holds generated products and reviews
 └─ docs/       Design, roadmap, decision records, learning log
 ```
