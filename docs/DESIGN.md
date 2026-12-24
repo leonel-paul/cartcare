@@ -24,8 +24,8 @@ A full-stack support system for a fictional Flipkart-style Indian store.
 
 | Data | Source | Approx. size |
 |---|---|---|
-| Products (title, brand, category, price, MRP, description, specs) | Flipkart product catalog (Kaggle / Hugging Face) | ~20k |
-| Reviews | Flipkart reviews (Kaggle / Zenodo), **English only** | subset, ~20–40k |
+| Products (title, brand, category, price, MRP, feature bullets, rating) | Kaggle "Amazon Sales Dataset" (Amazon India) + **synthetic** products with fictional brands | ~1.35k real + 500 synthetic |
+| Reviews | Same dataset (~8 per product, packed into one cell) + **synthetic** reviews with per-review ratings, **English only** | ~10k real + ~2.7k synthetic |
 | Order patterns (status mix, cities, amounts, cancel/return rates) | Kaggle "Amazon Sale Report" (Amazon India) | used as a guide only |
 | Customers, orders, order items, tracking events | **Generated** (Faker `en_IN`) to match the patterns above | ~2k customers, ~10k orders |
 | Serviceable pincodes | Generated from real Indian city/pincode lists | ~1–2k |
@@ -51,12 +51,12 @@ Raw files live in `data/raw/` and are git-ignored; scripts are re-runnable end t
 ```sql
 customers(id, name, email, phone, city, state, pincode)
 products(id, title, brand, category, price, mrp, description, specs jsonb,
-         return_window_days, warranty_months, rating)
+         return_window_days, warranty_months, rating, source)   -- source: real | synthetic
 orders(id, customer_id, status, payment_method, total,          -- payment_method: COD | UPI | CARD
        placed_at, shipped_at, promised_by, delivered_at, ship_pincode)
 order_items(order_id, product_id, qty, unit_price)
 tracking_events(order_id, ts, location, event)
-reviews(id, product_id, rating, title, text)
+reviews(id, product_id, rating, title, text, source)                -- rating NULL for real review blocks; source: real | synthetic
 serviceable_pincodes(pincode, city, state, delivery_days, cod_available)
 
 -- written by the app / agent (source tables above are read-only to the agent)

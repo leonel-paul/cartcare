@@ -5,6 +5,7 @@ One short file per important technical choice, numbered in order. Keep each unde
 | # | Decision |
 |---|---|
 | [0001](0001-postgres-pgvector-on-neon.md) | Postgres + pgvector on Neon as the single database |
+| [0002](0002-datasets.md) | Amazon India products and reviews, plus labelled synthetic data |
 
 Template:
 

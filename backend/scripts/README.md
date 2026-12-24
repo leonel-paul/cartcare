@@ -28,9 +28,7 @@ To force a fresh download, delete the file from `data/raw/` and run the script a
 
 | File | Source | Used for |
 |---|---|---|
-| `flipkart_com-ecommerce_sample.csv` | [PromptCloudHQ/flipkart-products](https://www.kaggle.com/datasets/PromptCloudHQ/flipkart-products) | Product catalog |
-| `Dataset-SA.csv` | [niraliivaghani/flipkart-product-customer-reviews-dataset](https://www.kaggle.com/datasets/niraliivaghani/flipkart-product-customer-reviews-dataset) | Product reviews |
-| `flipkart_product.csv` | [mansithummar67/flipkart-product-review-dataset](https://www.kaggle.com/datasets/mansithummar67/flipkart-product-review-dataset) | Product reviews (alternative) |
+| `amazon.csv` | [karkavelrajaj/amazon-sales-dataset](https://www.kaggle.com/datasets/karkavelrajaj/amazon-sales-dataset) | Products and their reviews (Amazon India) |
 | `Amazon Sale Report.csv` | [thedevastator/unlock-profits-with-e-commerce-sales-data](https://www.kaggle.com/datasets/thedevastator/unlock-profits-with-e-commerce-sales-data) | Order patterns for the data generator |
 
 `data/raw/` is git-ignored; raw data is never committed.

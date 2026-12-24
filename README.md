@@ -6,7 +6,7 @@ An AI customer-support agent for an Indian e-commerce store. Customers chat with
 
 ## Planned features
 
-- **Hybrid RAG** over store policies, FAQs, ~20k Flipkart products and their reviews — pgvector + Postgres full-text search merged with reciprocal rank fusion, with citations.
+- **Hybrid RAG** over store policies, FAQs, ~2k products and their reviews (real Amazon India data plus labelled synthetic additions) — pgvector + Postgres full-text search merged with reciprocal rank fusion, with citations.
 - **Tool-calling agent written from scratch** (no agent framework) — Pydantic-validated tools, customer confirmation before actions, and a ₹2,000 refund approval queue.
 - **Multi-provider LLM router** — Gemini → Groq → OpenRouter with retries and automatic fallback, all on free tiers.
 - **Evaluation suite** — retrieval hit rate / MRR, agent scenario tests and prompt-injection tests, compared across providers.
@@ -29,7 +29,7 @@ An AI customer-support agent for an Indian e-commerce store. Customers chat with
 ```
 cartcare/
 ├─ backend/    FastAPI service, RAG pipeline, agent, scripts
-├─ data/       Hand-written policies; raw/ holds downloaded datasets (git-ignored)
+├─ data/       raw/ holds downloaded datasets (git-ignored); synthetic/ holds generated products and reviews
 └─ docs/       Design, roadmap, decision records, learning log
 ```
 
@@ -59,9 +59,9 @@ Then open http://127.0.0.1:8000/docs. Full backend instructions: [`backend/READM
 
 | Dataset | License | Used for |
 |---|---|---|
-| [Flipkart Products](https://www.kaggle.com/datasets/PromptCloudHQ/flipkart-products) (PromptCloud) | CC BY-SA 4.0 | Product catalog |
-| [Flipkart Product Reviews with Sentiment](https://www.kaggle.com/datasets/niraliivaghani/flipkart-product-customer-reviews-dataset) | DbCL 1.0 | Product reviews |
-| [Flipkart Products Review Dataset](https://www.kaggle.com/datasets/mansithummar67/flipkart-product-review-dataset) | ODbL 1.0 | Product reviews (alternative) |
+| [Amazon Sales Dataset](https://www.kaggle.com/datasets/karkavelrajaj/amazon-sales-dataset) (Amazon India) | CC BY-NC-SA 4.0 | Products and their reviews |
 | [E-Commerce Sales Dataset](https://www.kaggle.com/datasets/thedevastator/unlock-profits-with-e-commerce-sales-data) (Amazon Sale Report) | Other | Aggregate order patterns only |
 
-Raw data is downloaded from the sources above and never committed. Non-English reviews are filtered out at ingest. Customers and orders are synthetic, generated to match aggregate Amazon India order patterns — no real customer data is used.
+Raw data is downloaded from the sources above and never committed. Non-English reviews are filtered out at ingest.
+
+**What is synthetic:** extra products and reviews in [`data/synthetic/`](data/synthetic/) are written by an LLM, use fictional brand names and are tagged `source = synthetic` everywhere they are stored. Customers and orders are generated to match aggregate Amazon India order patterns — no real customer data is used. Derived and synthetic product data is shared under CC BY-NC-SA 4.0, following the source dataset. See [decision 0002](docs/decisions/0002-datasets.md).

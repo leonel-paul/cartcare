@@ -33,7 +33,7 @@ Goal by Sunday: `python -m scripts.ask "can I return earphones after 10 days?"` 
 ### Day 2 — Explore the datasets
 - **Learn:** pandas basics (`read_csv`, `head`, `info`, `value_counts`, `groupby`), Jupyter or VS Code notebooks.
 - **Build:**
-  - [ ] Download Flipkart catalog, Flipkart reviews, Amazon Sale Report into `data/raw/` (check each license)
+  - [x] Download Amazon India products + reviews and the Amazon Sale Report into `data/raw/` (check each license). Flipkart files dropped, see [0002](decisions/0002-datasets.md)
   - [ ] Notebook `notebooks/01_explore.ipynb`: columns, nulls, categories, price ranges, review lengths
   - [ ] Note the order-status mix, payment mix and city distribution from the Amazon report (these drive the generator)
   - [ ] Write `docs/decisions/0002-datasets.md` (which files, why, licenses)
@@ -46,6 +46,7 @@ Goal by Sunday: `python -m scripts.ask "can I return earphones after 10 days?"` 
   - [ ] SQLAlchemy models + first Alembic migration for the schema in [DESIGN §3.2](DESIGN.md#32-schema-draft)
   - [ ] `scripts/clean_products.py`: normalize price/MRP, parse specs to JSON, map categories, assign return windows per category
   - [ ] `scripts/clean_reviews.py`: Devanagari filter, English-ratio filter, junk filter, **printed report**
+  - [x] **[Claude]** Synthetic products + reviews in `data/synthetic/`, in batches (you review each batch)
   - [ ] Unit tests for the review filter (pytest) with hand-picked English / Hindi / Hinglish examples
   - [ ] Extend `/health/db`: verify the pgvector extension exists and migrations are up to date
 - **Done when:** clean files exist in `data/processed/` and the filter report looks sensible.

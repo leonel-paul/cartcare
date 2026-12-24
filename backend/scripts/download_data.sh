@@ -8,9 +8,7 @@ RAW_DIR="$(cd "$BACKEND_DIR/.." && pwd)/data/raw"
 
 # Each entry: "<kaggle dataset ref>|<file within the dataset>"
 DATASETS=(
-  "PromptCloudHQ/flipkart-products|flipkart_com-ecommerce_sample.csv"
-  "niraliivaghani/flipkart-product-customer-reviews-dataset|Dataset-SA.csv"
-  "mansithummar67/flipkart-product-review-dataset|flipkart_product.csv"
+  "karkavelrajaj/amazon-sales-dataset|amazon.csv"
   "thedevastator/unlock-profits-with-e-commerce-sales-data|Amazon Sale Report.csv"
 )
 
