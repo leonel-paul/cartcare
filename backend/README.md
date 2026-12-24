@@ -114,8 +114,8 @@ backend/
 │  └─ models.py    Database tables
 ├─ migrations/     Alembic migrations (database changes, in order)
 ├─ notebooks/      Data exploration only; not needed to run the project
-├─ scripts/        Command-line scripts (data download, cleaning)
-└─ tests/          Tests for the cleaning rules and health checks
+├─ scripts/        Command-line scripts (data download, cleaning, order generation)
+└─ tests/          Tests for the data scripts and health checks
 ```
 
 `notebooks/01_explore.ipynb` was used to try things out and get to know the raw datasets. Nothing in the app or the data pipeline depends on it. The conclusions are in [decision 0002](../docs/decisions/0002-datasets.md).

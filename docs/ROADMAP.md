@@ -55,8 +55,8 @@ Goal by Sunday: `python -m scripts.ask "can I return earphones after 10 days?"` 
 ### Day 4 — Generate orders and load everything
 - **Learn:** Faker; bulk inserts (`COPY` / `executemany`); idempotent scripts.
 - **Build:**
-  - [ ] **[Claude]** `scripts/generate_orders.py`: customers, pincodes, orders, items, tracking events matching the Day 2 stats (you review and tweak)
-  - [ ] Seed a few hand-crafted **demo personas** (late COD order, delivered phone within return window, unshipped order, high-value refund case)
+  - [x] **[Claude]** `scripts/generate_orders.py`: customers, pincodes, orders, items, tracking events matching the Day 2 stats (you review and tweak)
+  - [x] Seed a few hand-crafted **demo personas** (late COD order, delivered phone within return window, unshipped order, high-value refund case)
   - [ ] `scripts/load.py`: load products, reviews and generated data into Neon
   - [ ] Write 5 SQL queries by hand to sanity-check (orders per status, late orders, avg order value)
 - **Done when:** row counts match and the persona orders look right.

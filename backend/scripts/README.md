@@ -10,6 +10,7 @@ Scripts that prepare CartCare's data. They are run from the command line and are
 - [1. Download the data: `download_data.sh`](#1-download-the-data-download_datash)
 - [2. Clean the products: `clean_products.py`](#2-clean-the-products-clean_productspy)
 - [3. Clean the reviews: `clean_reviews.py`](#3-clean-the-reviews-clean_reviewspy)
+- [4. Generate the orders: `generate_orders.py`](#4-generate-the-orders-generate_orderspy)
 - [Running the scripts again](#running-the-scripts-again)
 
 ## Overview
@@ -19,6 +20,10 @@ Kaggle ── download_data.sh ──► data/raw/amazon.csv ──┐
                                                      ├──► clean_products.py ──► data/processed/products.jsonl
                data/synthetic/batch_*.jsonl ─────────┤
                                                      └──► clean_reviews.py  ──► data/processed/reviews.jsonl
+
+data/processed/products.jsonl ───────┐
+                                     ├──► generate_orders.py ──► data/processed/: pincodes, customers, orders,
+data/raw/Amazon Sale Report.csv ─────┘                           order_items, tracking_events (.jsonl)
 ```
 
 | Order | Script | Purpose |
@@ -26,8 +31,9 @@ Kaggle ── download_data.sh ──► data/raw/amazon.csv ──┐
 | 1 | [`download_data.sh`](download_data.sh) | Download the raw datasets from Kaggle |
 | 2 | [`clean_products.py`](clean_products.py) | Build one clean product list |
 | 3 | [`clean_reviews.py`](clean_reviews.py) | Build one clean, English-only review list |
+| 4 | [`generate_orders.py`](generate_orders.py) | Generate customers, orders and deliveries |
 
-The two cleaning scripts do not depend on each other, so they can run in any order.
+The two cleaning scripts do not depend on each other, so they can run in any order. `generate_orders.py` needs `products.jsonl`, so it runs after `clean_products.py`.
 
 ## Quick start
 
@@ -43,6 +49,7 @@ The two cleaning scripts do not depend on each other, so they can run in any ord
 ./scripts/download_data.sh
 uv run python scripts/clean_products.py
 uv run python scripts/clean_reviews.py
+uv run python scripts/generate_orders.py
 ```
 
 ## Real and synthetic data
@@ -184,16 +191,69 @@ Emojis are kept, because they say something about the customer's opinion.
 - **Some Hinglish stays in.** The filter uses a word list, so it misses some mixed sentences. The list leaves out words that are also English, such as "me" and "main", because removing good English reviews would be worse.
 - **Some products share the same reviews.** Amazon shows one set of reviews for all versions of a product, such as two sizes of the same TV.
 
+## 4. Generate the orders: `generate_orders.py`
+
+Makes up 2,000 customers and 10,000 orders. No real customer or order is copied.
+
+### Where the values come from
+
+| Values | Source |
+|---|---|
+| Pincodes, cities, states | The 1,500 most used pincodes in the sale report |
+| Share of cancelled and returned orders | The sale report |
+| Products and prices | `products.jsonl` |
+| Names | [Faker](https://faker.readthedocs.io/), with Indian names |
+| Emails, phone numbers | Made up so that they cannot belong to anyone: `@example.com`, and numbers starting with 5 |
+| Payment methods, items per order, late orders, delivery days, COD availability | Our own choice, mostly because the report does not have them |
+
+### What it does
+
+1. Builds the pincode list.
+2. Creates the customers: 6 demo customers first, then random ones.
+3. Creates each order: customer, address, payment method and products.
+4. Plans the delivery steps, then keeps only those that have already happened. This decides the order's status: `PLACED`, `SHIPPED`, `DELIVERED`, `CANCELLED` or `RETURNED`.
+5. Checks the data, for example that totals match the items and nothing is delivered before it is shipped. If a check fails, nothing is saved.
+
+### Demo customers
+
+Each has exactly one order, planned in `DEMO_ORDERS`:
+
+| Order | Customer | Story |
+|---|---|---|
+| 1001 | Priya Sharma | COD order that is 4 days late |
+| 1002 | Arjun Nair | Phone delivered 3 days ago, can still be returned |
+| 1003 | Meera Patel | Not shipped yet, can be cancelled |
+| 1004 | Rahul Verma | TV for ₹24,999, a refund needs staff approval |
+| 1005 | Sneha Kulkarni | Charger for ₹549, a small refund |
+| 1006 | Vikram Singh | Earbuds delivered 20 days ago, too late to return |
+
+### Output
+
+Five files in `data/processed/`. Their fields are the columns of the tables in [`app/models.py`](../app/models.py).
+
+| File | Table |
+|---|---|
+| `pincodes.jsonl` | `serviceable_pincodes` |
+| `customers.jsonl` | `customers` |
+| `orders.jsonl` | `orders` |
+| `order_items.jsonl` | `order_items` |
+| `tracking_events.jsonl` | `tracking_events` |
+
+### Changing the data
+
+Edit the settings at the top of the script, such as `ORDER_COUNT` or `LATE_SHARE`, and run it again.
+
 ## Running the scripts again
 
-All three scripts are safe to run as often as you like.
+All the scripts are safe to run as often as you like.
 
 | Script | On a second run |
 |---|---|
 | `download_data.sh` | Skips files that already exist. To download one again, delete it from `data/raw/` first. |
 | `clean_products.py` | Replaces `products.jsonl`. Nothing is added twice. |
 | `clean_reviews.py` | Replaces `reviews.jsonl`. Nothing is added twice. |
+| `generate_orders.py` | Replaces its five files. On the same day the data is identical. On another day the dates move, because they count back from today. |
 
-The cleaning scripts only read from `data/raw/` and `data/synthetic/`, and never change those files. The same input always gives the same output. Do not edit files in `data/processed/` by hand, because the next run overwrites them. Change the script or its input instead.
+The cleaning scripts only read from `data/raw/` and `data/synthetic/`, and never change those files. For them, the same input always gives the same output. Do not edit files in `data/processed/` by hand, because the next run overwrites them. Change the script or its input instead.
 
 `data/raw/` and `data/processed/` are git-ignored, because anyone can recreate them with these scripts.
