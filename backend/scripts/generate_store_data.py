@@ -9,7 +9,7 @@ The first few customers are demo customers with a planned story (see DEMO_ORDERS
 Dates count back from today, so that "delivered 3 days ago" is true on the day you run it.
 The same SEED on the same day always gives the same data.
 
-Run from backend/:  uv run python scripts/generate_orders.py
+Run from backend/:  uv run python scripts/generate_store_data.py
 """
 
 import json

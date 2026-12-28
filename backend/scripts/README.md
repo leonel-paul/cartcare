@@ -10,7 +10,8 @@ Scripts that prepare CartCare's data. They are run from the command line and are
 - [1. Download the data: `download_data.sh`](#1-download-the-data-download_datash)
 - [2. Clean the products: `clean_products.py`](#2-clean-the-products-clean_productspy)
 - [3. Clean the reviews: `clean_reviews.py`](#3-clean-the-reviews-clean_reviewspy)
-- [4. Generate the orders: `generate_orders.py`](#4-generate-the-orders-generate_orderspy)
+- [4. Generate the store data: `generate_store_data.py`](#4-generate-the-store-data-generate_store_datapy)
+- [5. Load the database: `load.py`](#5-load-the-database-loadpy)
 - [Running the scripts again](#running-the-scripts-again)
 
 ## Overview
@@ -22,7 +23,7 @@ Kaggle ── download_data.sh ──► data/raw/amazon.csv ──┐
                                                      └──► clean_reviews.py  ──► data/processed/reviews.jsonl
 
 data/processed/products.jsonl ───────┐
-                                     ├──► generate_orders.py ──► data/processed/: pincodes, customers, orders,
+                                     ├──► generate_store_data.py ──► data/processed/: pincodes, customers, orders,
 data/raw/Amazon Sale Report.csv ─────┘                           order_items, tracking_events (.jsonl)
 ```
 
@@ -31,9 +32,10 @@ data/raw/Amazon Sale Report.csv ─────┘                           ord
 | 1 | [`download_data.sh`](download_data.sh) | Download the raw datasets from Kaggle |
 | 2 | [`clean_products.py`](clean_products.py) | Build one clean product list |
 | 3 | [`clean_reviews.py`](clean_reviews.py) | Build one clean, English-only review list |
-| 4 | [`generate_orders.py`](generate_orders.py) | Generate customers, orders and deliveries |
+| 4 | [`generate_store_data.py`](generate_store_data.py) | Generate customers, orders and deliveries |
+| 5 | [`load.py`](load.py) | Load all the files into the database |
 
-The two cleaning scripts do not depend on each other, so they can run in any order. `generate_orders.py` needs `products.jsonl`, so it runs after `clean_products.py`.
+The two cleaning scripts do not depend on each other, so they can run in any order. `generate_store_data.py` needs `products.jsonl`, so it runs after `clean_products.py`.
 
 ## Quick start
 
@@ -49,7 +51,8 @@ The two cleaning scripts do not depend on each other, so they can run in any ord
 ./scripts/download_data.sh
 uv run python scripts/clean_products.py
 uv run python scripts/clean_reviews.py
-uv run python scripts/generate_orders.py
+uv run python scripts/generate_store_data.py
+uv run python -m scripts.load
 ```
 
 ## Real and synthetic data
@@ -191,7 +194,7 @@ Emojis are kept, because they say something about the customer's opinion.
 - **Some Hinglish stays in.** The filter uses a word list, so it misses some mixed sentences. The list leaves out words that are also English, such as "me" and "main", because removing good English reviews would be worse.
 - **Some products share the same reviews.** Amazon shows one set of reviews for all versions of a product, such as two sizes of the same TV.
 
-## 4. Generate the orders: `generate_orders.py`
+## 4. Generate the store data: `generate_store_data.py`
 
 Makes up 2,000 customers and 10,000 orders. No real customer or order is copied.
 
@@ -243,6 +246,23 @@ Five files in `data/processed/`. Their fields are the columns of the tables in [
 
 Edit the settings at the top of the script, such as `ORDER_COUNT` or `LATE_SHARE`, and run it again.
 
+## 5. Load the database: `load.py`
+
+Loads the seven files in `data/processed/` into the database in `.env`. The tables must exist first: `uv run alembic upgrade head`.
+
+It is started with `-m scripts.load`, not by its path, because it uses code from `app/`.
+
+| Tables | How | Why |
+|---|---|---|
+| `products`, `reviews` | **Upsert:** add new rows, update existing ones | The search data will be built from them, so they should not be deleted on every load |
+| The other five | **Delete all rows, then insert** | They are generated as one set, so old and new rows must not mix |
+
+- **All or nothing.** Everything runs in one transaction. If a step fails, the database stays as it was.
+- **Changes made in the database are lost** in the five replaced tables, because the files overwrite them.
+- **Upsert never deletes.** A product removed from the file stays in the table. The report at the end points this out.
+
+To refresh the demo dates, run `generate_store_data.py` and then `load.py`.
+
 ## Running the scripts again
 
 All the scripts are safe to run as often as you like.
@@ -252,7 +272,8 @@ All the scripts are safe to run as often as you like.
 | `download_data.sh` | Skips files that already exist. To download one again, delete it from `data/raw/` first. |
 | `clean_products.py` | Replaces `products.jsonl`. Nothing is added twice. |
 | `clean_reviews.py` | Replaces `reviews.jsonl`. Nothing is added twice. |
-| `generate_orders.py` | Replaces its five files. On the same day the data is identical. On another day the dates move, because they count back from today. |
+| `generate_store_data.py` | Replaces its five files. On the same day the data is identical. On another day the dates move, because they count back from today. |
+| `load.py` | Updates or replaces the rows. Nothing is added twice. |
 
 The cleaning scripts only read from `data/raw/` and `data/synthetic/`, and never change those files. For them, the same input always gives the same output. Do not edit files in `data/processed/` by hand, because the next run overwrites them. Change the script or its input instead.
 

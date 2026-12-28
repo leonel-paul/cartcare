@@ -1,9 +1,9 @@
-"""Tests for the order generator. They use a small made-up store and write no files."""
+"""Tests for the store data generator. They use a small made-up store and write no files."""
 
 import random
 from datetime import datetime
 
-import generate_orders as gen
+import generate_store_data as gen
 import pandas as pd
 import pytest
 from faker import Faker

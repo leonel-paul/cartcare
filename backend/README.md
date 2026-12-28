@@ -114,7 +114,7 @@ backend/
 │  └─ models.py    Database tables
 ├─ migrations/     Alembic migrations (database changes, in order)
 ├─ notebooks/      Data exploration only; not needed to run the project
-├─ scripts/        Command-line scripts (data download, cleaning, order generation)
+├─ scripts/        Command-line scripts (data download, cleaning, generation, loading)
 └─ tests/          Tests for the data scripts and health checks
 ```
 
